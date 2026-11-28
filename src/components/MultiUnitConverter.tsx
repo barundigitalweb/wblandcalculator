@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { WB_LAND_UNITS, convertLandUnit, getFractionalBreakdown } from '../lib/land-math';
+import { copyTextToClipboard } from '../lib/clipboard';
 import { Calculator, Copy, Check, Sparkles } from 'lucide-react';
 
 interface Props {
@@ -21,11 +22,13 @@ export default function MultiUnitConverter({
   const conversions = convertLandUnit(numVal, activeUnit);
   const breakdown = getFractionalBreakdown(conversions.sqft);
 
-  const handleCopy = (unitId: string, val: number) => {
+  const handleCopy = async (unitId: string, val: number) => {
     const rounded = Math.round(val * 10000) / 10000;
-    navigator.clipboard.writeText(`${rounded}`);
-    setCopiedUnit(unitId);
-    setTimeout(() => setCopiedUnit(null), 2000);
+    const copied = await copyTextToClipboard(`${rounded}`);
+    if (copied) {
+      setCopiedUnit(unitId);
+      setTimeout(() => setCopiedUnit(null), 2000);
+    }
   };
 
   const handleQuickPreset = (unit: string, val: number) => {
@@ -146,7 +149,7 @@ export default function MultiUnitConverter({
                 <span>দলিল ও আমিনের নিখুঁত ভাঙানি (Deed & Amin Fractional Breakdown):</span>
               </div>
               <span className="text-xs bg-emerald-200/80 text-emerald-900 font-semibold px-2.5 py-0.5 rounded-full">
-                {conversions.sqft.toLocaleString('en-IN')} Sq Ft
+                {conversions.sqft.toLocaleString('en-IN', { maximumFractionDigits: 4 })} Sq Ft
               </span>
             </div>
             <div className="text-xl sm:text-2xl font-black text-emerald-950 mt-1">
@@ -172,10 +175,19 @@ export default function MultiUnitConverter({
               return (
                 <div
                   key={unit.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setActiveUnit(unit.id);
                   }}
-                  className={`p-3 sm:p-4 rounded-xl border transition cursor-pointer relative group ${
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveUnit(unit.id);
+                    }
+                  }}
+                  className={`p-3 sm:p-4 rounded-xl border transition cursor-pointer relative group focus:outline-none focus:ring-2 focus:ring-emerald-600 ${
                     isSelected
                       ? 'bg-emerald-600 text-white border-emerald-700 shadow-md ring-2 ring-emerald-600/30'
                       : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-300'

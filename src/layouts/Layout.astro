@@ -7,13 +7,15 @@ interface Props {
   description?: string;
   canonical?: string;
   keywords?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'West Bengal Land & Amin Calculator | ১ কাঠা = ৭২০ বর্গফুট, শতক, বিঘা পরিমাপ',
   description = '১০০% সঠিক পশ্চিমবঙ্গ ভূমি পরিমাপক টুল। কাঠা থেকে স্কয়ার ফিট (১ কাঠা = ৭২০ sq ft), শতক থেকে কাঠা, বিঘা, ছটাক এবং আমিনদের জন্য আঁকাবাঁকা জমির বিষমবাহু হিরন ফর্মুলা ক্যালকুলেটর।',
   canonical = Astro.url.href,
-  keywords = 'wb land calculator, west bengal land calculator, 1 katha in sq ft west bengal, 1 satak to katha, katha to sq ft calculator, amin calculator west bengal, irregular land calculator, jomi porimap calculator, bigha to katha west bengal'
+  keywords = 'wb land calculator, west bengal land calculator, 1 katha in sq ft west bengal, 1 satak to katha, katha to sq ft calculator, amin calculator west bengal, irregular land calculator, jomi porimap calculator, bigha to katha west bengal',
+  noindex = false
 } = Astro.props;
 
 const siteUrl = 'https://wblandcalculator.com';
@@ -44,7 +46,7 @@ const schemaGraph: any[] = [
   }
 ];
 
-if (!isHome) {
+if (!isHome && !noindex) {
   schemaGraph.push({
     '@type': 'BreadcrumbList',
     'itemListElement': [
@@ -78,7 +80,11 @@ const schemaData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

@@ -2,7 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import MultiUnitConverter from '../components/MultiUnitConverter';
 import ConversionTable from '../components/ConversionTable.astro';
-import FaqSection from '../components/FaqSection.astro';
+import FaqSection, { type FaqItem } from '../components/FaqSection.astro';
+
+const bighaFaqs: FaqItem[] = [
+  {
+    q: 'পশ্চিমবঙ্গে ১ বিঘা সমান কত কাঠা এবং কত বর্গফুট?',
+    a: 'পশ্চিমবঙ্গে ১ বিঘা সমান ঠিক ২০ কাঠা, ৩২০ ছটাক এবং ১৪,৪০০ বর্গফুট (বা ১,৬০০ বর্গগজ)।'
+  },
+  {
+    q: '১ বিঘা জমি সমান কত শতক বা ডেসিমেল?',
+    a: '১ বিঘা = ১৪,৪০০ ÷ ৪৩৫.৬ = প্রায় ৩৩.০৫৮ শতক (বা ৩৩.০৬ ডেসিমেল)। সরকারি খতিয়ানে এটি প্রায় ০.৩৩০৬ একর হিসেবে লেখা থাকে।'
+  },
+  {
+    q: '১ একর জমি সমান কত বিঘা (পশ্চিমবঙ্গে)?',
+    a: '১ একর সমান ৪৩,৫৬০ বর্গফুট বা ৩.০২৫ বিঘা। ভগ্নাংশ ছাড়া প্রথাগতভাবে ৩ বিঘা ০ কাঠা ৮ ছটাক জমি নিয়ে ১ একর হয় (৬০.৫ কাঠা)।'
+  },
+  {
+    q: 'আসাম বা উত্তর ভারতের বিঘার সাথে পশ্চিমবঙ্গের বিঘার পার্থক্য কী?',
+    a: 'পশ্চিমবঙ্গ ও আসাম উভয় স্থানেই ১ বিঘা = ১৪,৪০০ বর্গফুট হলেও আসামে ১ বিঘায় ৫ কাঠা ধরা হয়, আর উত্তর প্রদেশ/বিহারের কিছু অংশে ২৭,২২৫ বর্গফুটের পাক্কা বিঘা চলে। পশ্চিমবঙ্গে সবসময় ১ বিঘা = ২০ কাঠা = ১৪,৪০০ বর্গফুট।'
+  }
+];
 ---
 
 <Layout
@@ -25,30 +44,56 @@ import FaqSection from '../components/FaqSection.astro';
 
     <MultiUnitConverter client:idle initialUnit="bigha" initialValue={1} featuredTitle="বিঘা থেকে কাঠা ও বর্গফুট কনভার্টার (Bigha Converter)" />
 
-    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-4">
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-6">
       <h2 class="text-2xl font-black text-slate-800">
         পশ্চিমবঙ্গে বিঘা হিসাবের নিয়ম (West Bengal Bigha System)
       </h2>
       <p class="text-sm text-slate-700 leading-relaxed">
-        ভারতে বিভিন্ন রাজ্যে বিঘার মান ভিন্ন হয় (যেমন উত্তর প্রদেশে ১ পাকা বিঘা = ২৭,২২৫ বর্গফুট, রাজস্থানে ১ বিঘা = ১৬,১৩৩ বর্গফুট)। কিন্তু পশ্চিমবঙ্গে <strong>১ বিঘা সর্বদা ১৪,৪০০ বর্গফুট</strong> (বা ১৬০০ বর্গগজ)।
+        ভারতে বিভিন্ন রাজ্যে বিঘার মান ভিন্ন হয় (যেমন উত্তর প্রদেশে ১ পাকা বিঘা = ২৭,২২৫ বর্গফুট, রাজস্থানে ১ বিঘা = ১৬,১৩৩ বর্গফুট)। কিন্তু পশ্চিমবঙ্গে <strong>১ বিঘা সর্বদা ১৪,৪০০ বর্গফুট</strong> (বা ১৬০০ বর্গগজ / ১,৩৩৭.৮ বর্গমিটার)। কৃষি জমি ও বড় প্লট কেনাবেচায় সাধারণত বিঘা একক ব্যবহৃত হয়।
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center mt-4">
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <span class="text-xs text-slate-500 font-semibold block">কাঠা হিসেবে</span>
+          <span class="text-xs text-slate-600 font-semibold block">কাঠা হিসেবে</span>
           <span class="text-xl font-bold text-slate-800">২০ কাঠা</span>
         </div>
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <span class="text-xs text-slate-500 font-semibold block">ছটাক হিসেবে</span>
+          <span class="text-xs text-slate-600 font-semibold block">ছটাক হিসেবে</span>
           <span class="text-xl font-bold text-slate-800">৩২০ ছটাক</span>
         </div>
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <span class="text-xs text-slate-500 font-semibold block">শতক হিসেবে</span>
+          <span class="text-xs text-slate-600 font-semibold block">শতক হিসেবে</span>
           <span class="text-xl font-bold text-slate-800">৩৩.০৫৮ শতক</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 pt-2">
+        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-2">
+          <h3 class="font-bold text-emerald-950 text-base">সাধারণ বিঘা ও একর রূপান্তর উদাহরণ:</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>১/২ বিঘা (আধ বিঘা):</strong> ১০ কাঠা = ৭,২০০ বর্গফুট ≈ ১৬.৫২৯ শতক</li>
+            <li><strong>১ বিঘা:</strong> ২০ কাঠা = ১৪,৪০০ বর্গফুট ≈ ৩৩.০৫৮ শতক</li>
+            <li><strong>১.৫ বিঘা:</strong> ৩০ কাঠা = ২১,৬০০ বর্গফুট ≈ ৪৯.৫৮৭ শতক</li>
+            <li><strong>৩ বিঘা ৮ ছটাক:</strong> ৬০.৫ কাঠা = ৪৩,৫৬০ বর্গফুট = ঠিক ১ একর</li>
+          </ul>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-slate-900 text-base">মাপার সহজ সূত্র (Formula):</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>বিঘা → বর্গফুট:</strong> বিঘা × ১৪,৪০০</li>
+            <li><strong>বিঘা → কাঠা:</strong> বিঘা × ২০</li>
+            <li><strong>বিঘা → শতক:</strong> (বিঘা × ১৪,৪০০) ÷ ৪৩৫.৬</li>
+            <li><strong>শতক → বিঘা:</strong> (শতক × ৪৩৫.৬) ÷ ১৪,৪০০</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <ConversionTable />
-    <FaqSection />
+    <FaqSection
+      items={bighaFaqs}
+      heading="বিঘা থেকে কাঠা ও একর সম্পর্কিত প্রশ্নোত্তর"
+      subtitle="পশ্চিমবঙ্গের ১৪,৪০০ বর্গফুট বিঘা মানদণ্ডের সাধারণ জিজ্ঞাসা"
+    />
   </div>
 </Layout>

@@ -124,14 +124,28 @@ export function getFractionalBreakdown(totalSqFt: number): FractionalBreakdownRe
     };
   }
 
-  const bigha = Math.floor(totalSqFt / 14400);
-  let remAfterBigha = totalSqFt % 14400;
+  const normalizedSqFt = Math.round(totalSqFt * 100) / 100;
+  let bigha = Math.floor(normalizedSqFt / 14400);
+  const remAfterBigha = normalizedSqFt - bigha * 14400;
 
-  const katha = Math.floor(remAfterBigha / 720);
-  let remAfterKatha = remAfterBigha % 720;
+  let katha = Math.floor(remAfterBigha / 720);
+  const remAfterKatha = remAfterBigha - katha * 720;
 
-  const chatak = Math.floor(remAfterKatha / 45);
-  const remainingSqFt = Math.round((remAfterKatha % 45) * 100) / 100;
+  let chatak = Math.floor(remAfterKatha / 45);
+  let remainingSqFt = Math.round((remAfterKatha - chatak * 45) * 100) / 100;
+
+  if (remainingSqFt >= 45) {
+    chatak += Math.floor(remainingSqFt / 45);
+    remainingSqFt = Math.round((remainingSqFt % 45) * 100) / 100;
+  }
+  if (chatak >= 16) {
+    katha += Math.floor(chatak / 16);
+    chatak = chatak % 16;
+  }
+  if (katha >= 20) {
+    bigha += Math.floor(katha / 20);
+    katha = katha % 20;
+  }
 
   const satakDecimal = Math.round((totalSqFt / 435.6) * 1000) / 1000;
 
@@ -276,7 +290,9 @@ export function calculateHeronPlot(
  *   - Panchayat Area (Rural): 5% Stamp Duty (up to ₹1 Crore), 6% (above ₹1 Crore)
  *   - Municipality / Corporation (Urban): 6% Stamp Duty (up to ₹1 Crore), 7% (above ₹1 Crore)
  * - Registration Fee: 1% uniform across West Bengal
- * - Family Gift Deed (রক্তের সম্পর্কে দানপত্র): 0.5% Concessional Stamp Duty
+ * - Family Gift Deed (Article 33(i), amended by West Bengal Finance Act, 2024 w.e.f. 15 June 2024):
+ *   0.5% Stamp Duty subject to a maximum cap of ₹1,000 for specified family members
+ *   (spouse, parents, children, son's wife, grandchildren, brothers/sisters); 1% Registration Fee still applies.
  * - Note: West Bengal has NO gender-based rebate for female buyers on sale deeds.
  * - Temporary Covid rebate (2% stamp duty + 10% circle rate) expired on June 30, 2024.
  */
@@ -288,6 +304,7 @@ export interface StampDutyResult {
   areaType: 'panchayat' | 'municipality';
   stampDutyRate: number;
   stampDutyAmount: number;
+  stampDutyCapApplied: boolean;
   registrationFeeRate: number;
   registrationFeeAmount: number;
   mutationFeeEstimate: number;
@@ -308,6 +325,7 @@ export function calculateWBStampDuty(
       areaType,
       stampDutyRate: 0,
       stampDutyAmount: 0,
+      stampDutyCapApplied: false,
       registrationFeeRate: 0,
       registrationFeeAmount: 0,
       mutationFeeEstimate: 0,
@@ -318,15 +336,22 @@ export function calculateWBStampDuty(
   }
 
   const notes: string[] = [];
-  const highValueSurcharge = marketValue > 10000000; // Strictly > 1 Crore
+  const highValueSurcharge = deedType === 'sale' && marketValue > 10000000; // Strictly > 1 Crore on conveyances
 
   let stampDutyRate = 0;
+  let stampDutyAmount = 0;
+  let stampDutyCapApplied = false;
   const registrationFeeRate = 1; // 1% across WB
 
   if (deedType === 'gift_family') {
-    // Gift Deed among immediate blood relatives (spouse, parents, children, siblings)
+    // West Bengal Finance Act, 2024: Article 33(i) - 0.5% capped at ₹1,000 for notified family members
     stampDutyRate = 0.5;
-    notes.push('পারিবারিক রক্তের সম্পর্কের দানপত্র (Family Gift Deed) অনুযায়ী ০.৫% ছাড়যুক্ত স্ট্যাম্প ডিউটি প্রযোজ্য।');
+    const rawGiftDuty = Math.round((marketValue * stampDutyRate) / 100);
+    stampDutyCapApplied = rawGiftDuty > 1000;
+    stampDutyAmount = Math.min(rawGiftDuty, 1000);
+    notes.push(
+      'West Bengal Finance Act, 2024 অনুযায়ী পরিবারের নির্দিষ্ট সদস্যদের (স্বামী/স্ত্রী, বাবা-মা, সন্তান, পুত্রবধূ, নাতি-নাতনি, ভাই-বোন) দানপত্রে ০.৫% স্ট্যাম্প ডিউটি সর্বোচ্চ ₹১,০০০ টাকায় সীমাবদ্ধ (তবে ১% রেজিস্ট্রেশন ফি সম্পূর্ণ মূল্যের ওপর প্রযোজ্য)।'
+    );
   } else {
     // Standard Sale Deed (সাফ-কবলা / বিক্রয় দলিল)
     if (areaType === 'panchayat') {
@@ -336,15 +361,16 @@ export function calculateWBStampDuty(
       stampDutyRate = highValueSurcharge ? 7 : 6;
     }
 
+    stampDutyAmount = Math.round((marketValue * stampDutyRate) / 100);
+
     if (highValueSurcharge) {
       notes.push('বাজারমূল্য ১ কোটি টাকার বেশি হওয়ায় ১% অতিরিক্ত হাই-ভ্যালু সারচার্জ যুক্ত হয়েছে।');
     }
   }
 
-  const stampDutyAmount = Math.round((marketValue * stampDutyRate) / 100);
   const registrationFeeAmount = Math.round((marketValue * registrationFeeRate) / 100);
 
-  // Approximate online e-assessment processing and mutation fee estimate
+  // Approximate e-assessment processing, scanning & incidental user charges
   const mutationFeeEstimate = marketValue < 1000000 ? 500 : marketValue < 5000000 ? 1500 : 3000;
   const totalGovernmentCharges = stampDutyAmount + registrationFeeAmount + mutationFeeEstimate;
 
@@ -354,6 +380,7 @@ export function calculateWBStampDuty(
     areaType,
     stampDutyRate,
     stampDutyAmount,
+    stampDutyCapApplied,
     registrationFeeRate,
     registrationFeeAmount,
     mutationFeeEstimate,

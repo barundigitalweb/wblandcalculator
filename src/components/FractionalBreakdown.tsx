@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { getFractionalBreakdown } from '../lib/land-math';
+import { copyTextToClipboard } from '../lib/clipboard';
 import { Layers, ArrowRight, Check, Copy } from 'lucide-react';
 
 export default function FractionalBreakdown() {
@@ -9,10 +10,12 @@ export default function FractionalBreakdown() {
   const numVal = Math.max(0, parseFloat(sqftInput) || 0);
   const breakdown = getFractionalBreakdown(numVal);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(breakdown.formattedBengali);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    const ok = await copyTextToClipboard(breakdown.formattedBengali);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
@@ -22,9 +25,9 @@ export default function FractionalBreakdown() {
           <Layers className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-xl sm:text-2xl font-black text-slate-800">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-800">
             জমির নিখুঁত দলিল ও আমিন ভাঙানি হিসাব (Fractional Breakdown)
-          </h3>
+          </h2>
           <p className="text-slate-500 text-xs sm:text-sm">
             মোট স্কয়ার ফিট লিখুন — এক নিমিষে বের হবে কত কাঠা, কত ছটাক এবং কত স্কয়ার ফিট জমি অবশিষ্ট রইল
           </p>

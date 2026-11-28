@@ -3,7 +3,26 @@ import Layout from '../layouts/Layout.astro';
 import MultiUnitConverter from '../components/MultiUnitConverter';
 import FractionalBreakdown from '../components/FractionalBreakdown';
 import ConversionTable from '../components/ConversionTable.astro';
-import FaqSection from '../components/FaqSection.astro';
+import FaqSection, { type FaqItem } from '../components/FaqSection.astro';
+
+const satakFaqs: FaqItem[] = [
+  {
+    q: 'বাংলার ভূমি পর্চায় লেখা একর ও শতক কীভাবে কাঠায় বদলাব?',
+    a: 'পর্চায় জমি একরে লেখা থাকে। যেমন ০.০৫০০ একর মানে হলো ৫ শতক (১০০ দিয়ে গুণ করুন)। এরপর ৫ × ৪৩৫.৬ = ২,১৭৮ বর্গফুট বের করে তাকে ৭২০ দিয়ে ভাগ করলে ৩.০২৫ কাঠা (বা ৩ কাঠা ০ ছটাক ১৮ বর্গফুট) পাবেন।'
+  },
+  {
+    q: 'পশ্চিমবঙ্গে ১ শতকে কত কাঠা ও কত ছটাক হয়?',
+    a: '১ শতক বা ডেসিমেল সমান ০.৬০৫ কাঠা। ছটাকের হিসাবে ১ শতক = ৪৩৫.৬ ÷ ৪৫ = ৯.৬৮ ছটাক (প্রায় ৯ ছটাক ১৩.৬ গণ্ডা)।'
+  },
+  {
+    q: '১ শতক, ১ ডেসিমেল ও ১ শতাংশ কি একই মাপ?',
+    a: 'হ্যাঁ। পশ্চিমবঙ্গের জমি নথি ও খতিয়ানে "শতক", "শতাংশ" এবং ইংরেজিতে "Decimal" বা "Cent" সম্পূর্ণ একই একক, যার মান ঠিক ১ একরের ১০০ ভাগের ১ ভাগ বা ৪৩৫.৬ বর্গফুট।'
+  },
+  {
+    q: '১ কাঠা সমান কত শতক এবং কত শতকে ১ বিঘা?',
+    a: '১ কাঠা সমান প্রায় ১.৬৫২৯ শতক (৭২০ ÷ ৪৩৫.৬)। আর ১ বিঘা (১৪,৪০০ বর্গফুট) সমান ৩৩.০৫৮ শতক।'
+  }
+];
 ---
 
 <Layout
@@ -48,6 +67,10 @@ import FaqSection from '../components/FaqSection.astro';
     </section>
 
     <ConversionTable />
-    <FaqSection />
+    <FaqSection
+      items={satakFaqs}
+      heading="শতক ও ডেসিমেল থেকে কাঠা সম্পর্কিত প্রশ্নোত্তর"
+      subtitle="Banglarbhumi পর্চা ও খতিয়ানের শতক/একর রূপান্তর গাইড"
+    />
   </div>
 </Layout>

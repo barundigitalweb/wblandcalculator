@@ -2,7 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import MultiUnitConverter from '../components/MultiUnitConverter';
 import ConversionTable from '../components/ConversionTable.astro';
-import FaqSection from '../components/FaqSection.astro';
+import FaqSection, { type FaqItem } from '../components/FaqSection.astro';
+
+const chatakFaqs: FaqItem[] = [
+  {
+    q: 'পশ্চিমবঙ্গে ১ ছটাক সমান কত বর্গফুট এবং কত বর্গগজ?',
+    a: 'পশ্চিমবঙ্গে ১ ছটাক সমান ঠিক ৪৫ বর্গফুট (Sq Ft) এবং ৫ বর্গগজ (45 ÷ 9 = 5 Sq Yards), যা মেট্রিক পদ্ধতিতে প্রায় ৪.১৮ বর্গমিটার।'
+  },
+  {
+    q: '১ কাঠায় কত ছটাক হয় এবং দলিলে কীভাবে লেখা হয়?',
+    a: '১ কাঠা সমান ১৬ ছটাক (১৬ × ৪৫ = ৭২০ বর্গফুট)। দলিল লেখার সময় সম্পূর্ণ কাঠা আলাদা করে অবশিষ্ট অংশ ছটাকে লেখা হয়—যেমন ৯০০ বর্গফুট জমিকে "১ কাঠা ৪ ছটাক" লেখা হয়।'
+  },
+  {
+    q: '১ ছটাকে কত গণ্ডা ও কত কড়া?',
+    a: 'পুরনো দলিল ও সিএস/আরএস রেকর্ড অনুযায়ী ১ ছটাক = ২০ গণ্ডা (প্রতি গণ্ডা = ২.২৫ বর্গফুট) এবং ১ গণ্ডা = ৪ কড়া (প্রতি কড়া = ০.৫৬২৫ বর্গফুট)।'
+  },
+  {
+    q: '১ ছটাক সমান কত শতক বা ডেসিমেল?',
+    a: '১ ছটাক = ৪৫ ÷ ৪৩৫.৬ = প্রায় ০.১০৩৩ শতক। আবার ১ শতকে প্রায় ৯.৬৮ ছটাক জমি থাকে।'
+  }
+];
 ---
 
 <Layout
@@ -25,22 +44,41 @@ import FaqSection from '../components/FaqSection.astro';
 
     <MultiUnitConverter client:idle initialUnit="chatak" initialValue={1} featuredTitle="ছটাক থেকে স্কয়ার ফিট কনভার্টার (Chatak to Sq Ft)" />
 
-    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-4">
+    <section class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-md space-y-6">
       <h2 class="text-2xl font-black text-slate-800">
         ছটাক এবং ক্ষুদ্রতম অংশের হিসাব (Chatak, Ganda, Kora in West Bengal)
       </h2>
       <p class="text-sm text-slate-700 leading-relaxed">
-        দলিল লেখার সময় কাঠার চেয়ে ছোট যেকোনো পরিমাণ জমি ছটাকে লেখা হয়। ছটাকের হিসাব নিচে দেওয়া হলো:
+        পশ্চিমবঙ্গে শহরের দামি প্লট বা বাড়ির দলিল লেখার সময় ১ কাঠার কম অংশ বা ভগ্নাংশ বোঝাতে <strong>ছটাক</strong> এককটি অপরিহার্য। যেহেতু ১ ছটাক মাত্র ৪৫ বর্গফুট, তাই ক্ষুদ্র সীমানা মাপতেও এটি ব্যবহার হয়।
       </p>
-      <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
-        <li><strong>১ ছটাক = ৪৫ বর্গফুট</strong> (বা ৪.১৮ বর্গমিটার)</li>
-        <li><strong>১৬ ছটাক = ১ কাঠা</strong> = ৭২০ বর্গফুট</li>
-        <li><strong>১ ছটাক = ২০ গণ্ডা</strong> (প্রতি গণ্ডা = ২.২৫ বর্গফুট)</li>
-        <li><strong>১ গণ্ডা = ৪ কড়া</strong> (প্রতি কড়া = ০.৫৬২৫ বর্গফুট)</li>
-      </ul>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <h3 class="font-bold text-slate-900 text-base">ছটাক, গণ্ডা ও কড়ার সম্পর্ক:</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>১ ছটাক = ৪৫ বর্গফুট</strong> (বা ৫ বর্গগজ / ৪.১৮ বর্গমিটার)</li>
+            <li><strong>১৬ ছটাক = ১ কাঠা</strong> = ৭২০ বর্গফুট</li>
+            <li><strong>১ ছটাক = ২০ গণ্ডা</strong> (প্রতি গণ্ডা = ২.২৫ বর্গফুট)</li>
+            <li><strong>১ গণ্ডা = ৪ কড়া</strong> (প্রতি কড়া = ০.৫৬২৫ বর্গফুট)</li>
+          </ul>
+        </div>
+        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 space-y-2">
+          <h3 class="font-bold text-emerald-950 text-base">দলিলে ছটাকের সাধারণ উদাহরণ:</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>৪ ছটাক (পোয়া কাঠা / ১/৪ কাঠা):</strong> ১৮০ বর্গফুট</li>
+            <li><strong>৮ ছটাক (আধ কাঠা / ১/২ কাঠা):</strong> ৩৬০ বর্গফুট</li>
+            <li><strong>১২ ছটাক (তিন পোয়া কাঠা):</strong> ৫৪০ বর্গফুট</li>
+            <li><strong>১ কাঠা ৪ ছটাক:</strong> ৭২০ + ১৮০ = ৯০০ বর্গফুট</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <ConversionTable />
-    <FaqSection />
+    <FaqSection
+      items={chatakFaqs}
+      heading="ছটাক ও গণ্ডা পরিমাপ সংক্রান্ত প্রশ্নোত্তর"
+      subtitle="১ ছটাক = ৪৫ বর্গফুট এবং ১৬ ছটাক = ১ কাঠার খুঁটিনাটি হিসাব"
+    />
   </div>
 </Layout>

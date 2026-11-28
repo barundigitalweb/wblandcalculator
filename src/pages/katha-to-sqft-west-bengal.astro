@@ -4,7 +4,26 @@ import MultiUnitConverter from '../components/MultiUnitConverter';
 import FractionalBreakdown from '../components/FractionalBreakdown';
 import WhyWestBengalSection from '../components/WhyWestBengalSection.astro';
 import ConversionTable from '../components/ConversionTable.astro';
-import FaqSection from '../components/FaqSection.astro';
+import FaqSection, { type FaqItem } from '../components/FaqSection.astro';
+
+const kathaFaqs: FaqItem[] = [
+  {
+    q: 'পশ্চিমবঙ্গে ১ কাঠা সমান কত বর্গফুট এবং কত বর্গগজ?',
+    a: 'পশ্চিমবঙ্গে ১ কাঠা সমান ৭২০ বর্গফুট (Sq Ft) এবং ৮০ বর্গগজ (720 ÷ 9 = 80 Sq Yards)। ১৬ ছটাকে ১ কাঠা হয়, যেখানে প্রতি ছটাক ৪৫ বর্গফুট।'
+  },
+  {
+    q: 'কলকাতা বা সল্টলেক/নিউটাউন ও জেলা অঞ্চলে কাঠার মাপ কি আলাদা?',
+    a: 'না, সরকারি নথি ও রাজস্ব মানদণ্ড অনুযায়ী কলকাতা থেকে উত্তরবঙ্গ-দক্ষিণবঙ্গ সর্বত্র প্রামাণ্য মাপ হলো ১ কাঠা = ৭২০ বর্গফুট (এবং ২০ কাঠায় ১ বিঘা = ১৪,৪০০ বর্গফুট)।'
+  },
+  {
+    q: '১ কাঠা প্লটের সাধারণ দৈর্ঘ্য ও প্রস্থ কত ফুট হতে পারে?',
+    a: 'আয়তাকার জমিতে দৈর্ঘ্য ৩০ ফুট ও প্রস্থ ২৪ ফুট হলে ৩০ × ২৪ = ৭২০ বর্গফুট বা ১ কাঠা হয়। এছাড়া ৪০ ফুট × ১৮ ফুট কিংবা ৩৬ ফুট × ২০ ফুট হলেও তা ১ কাঠা।'
+  },
+  {
+    q: '১ কাঠা সমান কত শতক এবং কত বর্গমিটার?',
+    a: 'পশ্চিমবঙ্গে ১ কাঠা সমান প্রায় ১.৬৫২৯ শতক (Decimal) এবং ৬৬.৮৯ বর্গমিটার (Sq Meter)।'
+  }
+];
 ---
 
 <Layout
@@ -61,6 +80,10 @@ import FaqSection from '../components/FaqSection.astro';
     </section>
 
     <ConversionTable />
-    <FaqSection />
+    <FaqSection
+      items={kathaFaqs}
+      heading="কাঠা থেকে স্কয়ার ফিট (পশ্চিমবঙ্গ) প্রশ্নোত্তর"
+      subtitle="১ কাঠা = ৭২০ বর্গফুট সম্পর্কিত সচরাচর জিজ্ঞাসিত প্রশ্ন"
+    />
   </div>
 </Layout>

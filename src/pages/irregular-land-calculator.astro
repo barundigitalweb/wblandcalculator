@@ -2,7 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import IrregularPlotCalculator from '../components/IrregularPlotCalculator';
 import FractionalBreakdown from '../components/FractionalBreakdown';
-import FaqSection from '../components/FaqSection.astro';
+import FaqSection, { type FaqItem } from '../components/FaqSection.astro';
+
+const irregularFaqs: FaqItem[] = [
+  {
+    q: 'গড় পদ্ধতি (Average Method) ও হিরন ফর্মুলার মধ্যে পার্থক্য কী?',
+    a: 'গড় পদ্ধতিতে [(উত্তর + দক্ষিণ) ÷ ২] × [(পূর্ব + পশ্চিম) ÷ ২] হিসাব করা হয়, যা কেবল আয়তক্ষেত্রের জন্য সঠিক। কিন্তু জমি বাঁকা বা কোণা অসমান হলে গড় পদ্ধতি সবসময় আসল জমির চেয়ে বেশি ক্ষেত্রফল দেখায়। কর্ণ মেপে হিরন ফর্মুলা ব্যবহার করলে ১০০% সঠিক ক্ষেত্রফল পাওয়া যায়।'
+  },
+  {
+    q: 'কোন কোণা থেকে কোনাকুনি কর্ণ (Diagonal) মাপতে হবে?',
+    a: 'উত্তর-পশ্চিম কোণা থেকে দক্ষিণ-পূর্ব কোণা পর্যন্ত সোজা ফিতে টেনে মাপুন এবং সেই মানটিই কর্ণের ঘরে লিখুন। কর্ণটি এমন হতে হবে যেন তা উভয় ত্রিভুজের বিপরীত বাহুদ্বয়ের যোগফলের চেয়ে ছোট হয়।'
+  },
+  {
+    q: 'কখন "Triangle Inequality Error" দেখায়?',
+    a: 'জ্যামিতির নিয়ম অনুযায়ী যেকোনো ত্রিভুজের দুটি বাহুর যোগফল তৃতীয় বাহুর চেয়ে বড় হতে হয়। ভুলবশত কর্ণের মাপ দুই পাশের বাহুর যোগফলের চেয়ে বড় বা সমান লিখলে অথবা কোনো বাহু শূন্য রাখলে এই সতর্কবার্তা দেখায়।'
+  },
+  {
+    q: 'ফলাফল কি সরাসরি কাঠা ও শতকে পাওয়া যায়?',
+    a: 'হ্যাঁ। হিরন ফর্মুলায় মোট বর্গফুট বের হওয়ার সাথে সাথেই পশ্চিমবঙ্গের সরকারি নিয়ম (১ কাঠা = ৭২০ বর্গফুট, ১ শতক = ৪৩৫.৬ বর্গফুট) অনুযায়ী কাঠা, শতক ও দলিল ভাঙানি ফলাফল দেখা যায়।'
+  }
+];
 ---
 
 <Layout
@@ -54,6 +73,10 @@ import FaqSection from '../components/FaqSection.astro';
       </div>
     </section>
 
-    <FaqSection />
+    <FaqSection
+      items={irregularFaqs}
+      heading="বিষমবাহু জমি ও আমিন জরিপ সম্পর্কিত প্রশ্নোত্তর"
+      subtitle="হিরন ফর্মুলা, কর্ণ পরিমাপ এবং জ্যামিতিক নির্ভুলতা নিয়ে সাধারণ প্রশ্ন"
+    />
   </div>
 </Layout>

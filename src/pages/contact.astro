@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Mail, MessageSquare, Clock } from 'lucide-react';
+import { Mail, Clock, ExternalLink, Copy, CheckCircle2 } from 'lucide-react';
 ---
 
 <Layout
@@ -27,7 +27,7 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
             <Mail class="w-5 h-5" />
           </div>
           <div>
-            <span class="text-xs text-slate-500 font-medium block">অফিশিয়াল ইমেইল</span>
+            <span class="text-xs text-slate-600 font-medium block">অফিশিয়াল ইমেইল</span>
             <a href="mailto:contact@wblandcalculator.com" class="text-sm font-bold text-emerald-700 hover:text-emerald-800 hover:underline">
               contact@wblandcalculator.com
             </a>
@@ -39,7 +39,7 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
             <Clock class="w-5 h-5" />
           </div>
           <div>
-            <span class="text-xs text-slate-500 font-medium block">উত্তর দেওয়ার সময়সীমা</span>
+            <span class="text-xs text-slate-600 font-medium block">উত্তর দেওয়ার সময়সীমা</span>
             <span class="text-sm font-bold text-slate-800">২৪ থেকে ৪৮ ঘণ্টার মধ্যে</span>
           </div>
         </div>
@@ -47,7 +47,7 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
 
       <form class="space-y-4" id="contact-form">
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">আপনার নাম (Your Name)</label>
+          <label for="contact-name" class="block text-xs font-bold text-slate-700 uppercase mb-1">আপনার নাম (Your Name)</label>
           <input
             type="text"
             id="contact-name"
@@ -58,7 +58,7 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">ইমেইল ঠিকানা (Email Address)</label>
+          <label for="contact-email" class="block text-xs font-bold text-slate-700 uppercase mb-1">ইমেইল ঠিকানা (Email Address)</label>
           <input
             type="email"
             id="contact-email"
@@ -69,7 +69,7 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">বার্তা বা পরামর্শ (Message)</label>
+          <label for="contact-message" class="block text-xs font-bold text-slate-700 uppercase mb-1">বার্তা বা পরামর্শ (Message)</label>
           <textarea
             id="contact-message"
             rows="4"
@@ -88,20 +88,71 @@ import { Mail, MessageSquare, Clock } from 'lucide-react';
         </button>
       </form>
 
+      {/* Fallback / confirmation panel shown after form submit (essential when no desktop mail client is configured) */}
+      <div id="contact-status" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-3 text-sm text-emerald-950">
+        <div class="flex items-start gap-2 font-bold text-emerald-900">
+          <CheckCircle2 class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <span>আপনার ইমেইল অ্যাপ খোলা হচ্ছে... যদি অটোমেটিক না খোলে, নিচের যেকোনো বিকল্প ব্যবহার করুন:</span>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            id="gmail-compose-link"
+            href="https://mail.google.com/mail/?view=cm&to=contact@wblandcalculator.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-3.5 py-2 rounded-lg transition"
+          >
+            <ExternalLink class="w-3.5 h-3.5" />
+            <span>Gmail ওয়েবে পাঠান</span>
+          </a>
+          <button
+            type="button"
+            id="copy-contact-btn"
+            class="inline-flex items-center gap-1.5 bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs px-3.5 py-2 rounded-lg transition"
+          >
+            <Copy class="w-3.5 h-3.5" />
+            <span id="copy-contact-label">পুরো বার্তা ও ইমেইল কপি করুন</span>
+          </button>
+        </div>
+      </div>
+
       <script is:inline>
-        document.getElementById('contact-form')?.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const name = document.getElementById('contact-name')?.value || '';
-          const email = document.getElementById('contact-email')?.value || '';
-          const message = document.getElementById('contact-message')?.value || '';
+        (function () {
+          let lastFullText = '';
+          document.getElementById('contact-form')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name')?.value || '';
+            const email = document.getElementById('contact-email')?.value || '';
+            const message = document.getElementById('contact-message')?.value || '';
 
-          const subject = encodeURIComponent('WBLandCalculator Contact: ' + name);
-          const body = encodeURIComponent(
-            'নাম: ' + name + '\nইমেইল: ' + email + '\n\nবার্তা:\n' + message
-          );
+            const subjectText = 'WBLandCalculator Contact: ' + name;
+            const bodyText = 'নাম: ' + name + '\nইমেইল: ' + email + '\n\nবার্তা:\n' + message;
+            lastFullText = 'To: contact@wblandcalculator.com\nSubject: ' + subjectText + '\n\n' + bodyText;
 
-          window.location.href = 'mailto:contact@wblandcalculator.com?subject=' + subject + '&body=' + body;
-        });
+            const subject = encodeURIComponent(subjectText);
+            const body = encodeURIComponent(bodyText);
+
+            const gmailLink = document.getElementById('gmail-compose-link');
+            if (gmailLink) {
+              gmailLink.href = 'https://mail.google.com/mail/?view=cm&to=contact@wblandcalculator.com&su=' + subject + '&body=' + body;
+            }
+
+            const statusBox = document.getElementById('contact-status');
+            statusBox?.classList.remove('hidden');
+
+            window.location.href = 'mailto:contact@wblandcalculator.com?subject=' + subject + '&body=' + body;
+          });
+
+          document.getElementById('copy-contact-btn')?.addEventListener('click', function () {
+            if (!lastFullText) return;
+            const label = document.getElementById('copy-contact-label');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(lastFullText).then(function () {
+                if (label) label.textContent = 'কপি সম্পন্ন হয়েছে!';
+              });
+            }
+          });
+        })();
       </script>
     </div>
   </div>

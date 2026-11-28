@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Home, Compass, Calculator, ArrowRight } from 'lucide-react';
+---
+
+<Layout
+  title="পৃষ্ঠা পাওয়া যায়নি (404 Not Found) | WBLandCalculator.com"
+  description="দুঃখিত, আপনার খোঁজা পৃষ্ঠাটি পাওয়া যায়নি। পশ্চিমবঙ্গের মূল ভূমি পরিমাপ ও আমিন ক্যালকুলেটর পেজে ফিরে যান।"
+  noindex={true}
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center space-y-8">
+    <div class="space-y-3">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+        ত্রুটি ৪০৪ (404 Page Not Found)
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        পৃষ্ঠাটি খুঁজে পাওয়া যায়নি
+      </h1>
+      <p class="text-slate-600 text-base max-w-xl mx-auto leading-relaxed">
+        আপনি যে লিংকটি খুঁজছেন তা হয়তো ভুল লেখা হয়েছে অথবা বর্তমানে এই ঠিকানায় কোনো পেজ নেই। নিচের ক্যালকুলেটরগুলো থেকে সরাসরি সঠিক টুল বেছে নিন:
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto">
+      <a
+        href="/"
+        class="flex items-center justify-between p-4 rounded-xl bg-emerald-700 text-white font-bold shadow-sm hover:bg-emerald-800 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <Home class="w-5 h-5 shrink-0" />
+          <span>হোমপেজ ও অল-ইন-ওয়ান কনভার্টার</span>
+        </span>
+        <ArrowRight class="w-4 h-4 shrink-0" />
+      </a>
+
+      <a
+        href="/irregular-land-calculator/"
+        class="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 text-slate-800 font-bold shadow-sm hover:border-emerald-400 hover:bg-emerald-50/50 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <Compass class="w-5 h-5 text-emerald-700 shrink-0" />
+          <span>আঁকাবাঁকা জমির মাপ (হিরন)</span>
+        </span>
+        <ArrowRight class="w-4 h-4 text-slate-400 shrink-0" />
+      </a>
+
+      <a
+        href="/katha-to-sqft-west-bengal/"
+        class="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 text-slate-800 font-bold shadow-sm hover:border-emerald-400 hover:bg-emerald-50/50 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <Calculator class="w-5 h-5 text-emerald-700 shrink-0" />
+          <span>কাঠা ↔ স্কয়ার ফিট (৭২০ Sq Ft)</span>
+        </span>
+        <ArrowRight class="w-4 h-4 text-slate-400 shrink-0" />
+      </a>
+
+      <a
+        href="/wb-stamp-duty-calculator/"
+        class="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 text-slate-800 font-bold shadow-sm hover:border-emerald-400 hover:bg-emerald-50/50 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <Calculator class="w-5 h-5 text-emerald-700 shrink-0" />
+          <span>রেজিস্ট্রি খরচ ও স্ট্যাম্প ডিউটি</span>
+        </span>
+        <ArrowRight class="w-4 h-4 text-slate-400 shrink-0" />
+      </a>
+    </div>
+  </div>
+</Layout>

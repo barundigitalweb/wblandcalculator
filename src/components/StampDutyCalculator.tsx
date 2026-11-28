@@ -135,7 +135,7 @@ export default function StampDutyCalculator() {
                     রক্তের সম্পর্কে দানপত্র (Family Gift Deed)
                   </span>
                   <span className="text-[11px] text-emerald-700 font-bold">
-                    ০.৫% কনসেশনাল স্ট্যাম্প ডিউটি
+                    ০.৫% (সর্বোচ্চ ₹১,০০০ সীমা)
                   </span>
                 </div>
               </label>
@@ -152,20 +152,20 @@ export default function StampDutyCalculator() {
             • <strong>মহিলা ক্রেতা সংক্রান্ত তথ্য:</strong> পশ্চিমবঙ্গে সাধারণ বিক্রয় দলিলের (Sale Deed) ক্ষেত্রে পুরুষ ও মহিলা ক্রেতাদের জন্য স্ট্যাম্প ডিউটি সমান (আলাদা কোনো ছাড় নেই)।
           </p>
           <p>
-            • <strong>পারিবারিক দানপত্র ছাড়:</strong> নিকট রক্তের সম্পর্কের আত্মীয়দের (বাবা-মা, সন্তান, স্বামী-স্ত্রী, ভাই-বোন) মধ্যে দানপত্রে রাজ্য সরকার <strong>০.৫%</strong> বিশেষ কনসেশনাল স্ট্যাম্প ডিউটি প্রদান করে।
+            • <strong>পারিবারিক দানপত্র ছাড় (WB Finance Act, 2024):</strong> নিকট পরিবারের সদস্যদের (স্বামী/স্ত্রী, বাবা-মা, সন্তান, পুত্রবধূ, নাতি-নাতনি, ভাই-বোন) মধ্যে দানপত্রে ০.৫% স্ট্যাম্প ডিউটি <strong>সর্বোচ্চ ₹১,০০০ টাকায় সীমাবদ্ধ</strong> (তবে ১% রেজিস্ট্রেশন ফি সম্পূর্ণ বাজারমূল্যের ওপর প্রযোজ্য)।
           </p>
           <p>
-            • <strong>হাই-ভ্যালু সারচার্জ:</strong> বাজারমূল্য ১ কোটি টাকার অধিক হলে মূল হারের ওপর অতিরিক্ত ১% স্ট্যাম্প ডিউটি প্রযোজ্য হয়।
+            • <strong>হাই-ভ্যালু সারচার্জ:</strong> সাধারণ বিক্রয় দলিলে বাজারমূল্য ১ কোটি টাকার অধিক হলে মূল হারের ওপর অতিরিক্ত ১% স্ট্যাম্প ডিউটি প্রযোজ্য হয়।
           </p>
         </div>
 
         {/* Results Overview */}
-        <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-2xl p-6">
+        <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-2xl p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
             {/* Stamp Duty */}
             <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
-              <span className="text-xs font-semibold text-slate-500 block">
-                স্ট্যাম্প ডিউটি ({result.stampDutyRate}%)
+              <span className="text-xs font-semibold text-slate-600 block">
+                স্ট্যাম্প ডিউটি ({result.stampDutyCapApplied ? '০.৫% — ₹১,০০০ সীমা' : `${result.stampDutyRate}%`})
               </span>
               <span className="text-2xl font-black text-slate-800">
                 ₹{result.stampDutyAmount.toLocaleString('en-IN')}
@@ -174,7 +174,7 @@ export default function StampDutyCalculator() {
 
             {/* Registration Fee */}
             <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
-              <span className="text-xs font-semibold text-slate-500 block">
+              <span className="text-xs font-semibold text-slate-600 block">
                 রেজিস্ট্রেশন ফি ({result.registrationFeeRate}%)
               </span>
               <span className="text-2xl font-black text-slate-800">
@@ -182,10 +182,10 @@ export default function StampDutyCalculator() {
               </span>
             </div>
 
-            {/* Mutation Fee Estimate */}
+            {/* Incidental e-Assessment & Scanning Fee Estimate */}
             <div className="bg-white p-4 rounded-xl border border-emerald-200 shadow-sm">
-              <span className="text-xs font-semibold text-slate-500 block">
-                আনুমানিক প্রসেসিং/মিউটেশন
+              <span className="text-xs font-semibold text-slate-600 block">
+                আনুমানিক ই-অ্যাসেসমেন্ট ও বিবিধ চার্জ
               </span>
               <span className="text-2xl font-black text-slate-800">
                 ₹{result.mutationFeeEstimate.toLocaleString('en-IN')}
@@ -203,7 +203,15 @@ export default function StampDutyCalculator() {
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 text-center mt-4">
+          {result.notes.length > 0 && (
+            <div className="bg-white/90 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs text-emerald-950 font-medium text-center">
+              {result.notes.map((note, idx) => (
+                <p key={idx}>ℹ️ {note}</p>
+              ))}
+            </div>
+          )}
+
+          <p className="text-xs text-slate-600 text-center">
             * এটি পশ্চিমবঙ্গ সরকারের অফিশিয়াল IGR সার্কুলার অনুযায়ী একটি আনুমানিক খরচ হিসাব। চূড়ান্ত ভ্যালুয়েশন Banglarbhumi ও রেজিস্ট্রি অফিসের সার্কেল রেট (Circle Rate) দ্বারা নির্ধারিত হয়।
           </p>
         </div>

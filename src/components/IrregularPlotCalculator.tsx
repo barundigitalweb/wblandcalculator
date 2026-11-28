@@ -38,12 +38,11 @@ export default function IrregularPlotCalculator() {
       return;
     }
 
-    // Normalized coordinates for drawing a representative quadrilateral
-    const padding = 50;
-    const p1 = { x: padding + 30, y: padding }; // Top Left (North-West)
-    const p2 = { x: width - padding - 20, y: padding + 20 }; // Top Right (North-East)
-    const p3 = { x: width - padding - 40, y: height - padding }; // Bottom Right (South-East)
-    const p4 = { x: padding, y: height - padding - 20 }; // Bottom Left (South-West)
+    // Normalized coordinates with generous side margins so West/East text never clips
+    const p1 = { x: 96, y: 52 }; // Top Left (North-West)
+    const p2 = { x: 284, y: 68 }; // Top Right (North-East)
+    const p3 = { x: 268, y: 210 }; // Bottom Right (South-East)
+    const p4 = { x: 86, y: 192 }; // Bottom Left (South-West)
 
     // Fill Triangle 1 (p1, p2, p3) - North, East & Diagonal
     ctx.beginPath();
@@ -97,21 +96,25 @@ export default function IrregularPlotCalculator() {
       ctx.fill();
     });
 
-    // Side labels
+    // Side labels positioned cleanly inside 380x260 canvas bounds
     ctx.fillStyle = '#1e293b';
-    ctx.textAlign = 'center';
     // North (p1 to p2)
-    ctx.fillText(`উত্তর: ${valA} ft`, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 12);
-    // East (p2 to p3)
-    ctx.fillText(`পূর্ব: ${valB} ft`, (p2.x + p3.x) / 2 + 35, (p2.y + p3.y) / 2);
+    ctx.textAlign = 'center';
+    ctx.fillText(`উত্তর: ${valA} ft`, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2 - 14);
+    // East (p2 to p3) - left aligned extending into open right margin
+    ctx.textAlign = 'left';
+    ctx.fillText(`পূর্ব: ${valB} ft`, Math.max(p2.x, p3.x) + 8, (p2.y + p3.y) / 2);
     // South (p3 to p4)
-    ctx.fillText(`দক্ষিণ: ${valC} ft`, (p3.x + p4.x) / 2, (p3.y + p4.y) / 2 + 20);
-    // West (p4 to p1)
-    ctx.fillText(`পশ্চিম: ${valD} ft`, (p4.x + p1.x) / 2 - 35, (p4.y + p1.y) / 2);
+    ctx.textAlign = 'center';
+    ctx.fillText(`দক্ষিণ: ${valC} ft`, (p3.x + p4.x) / 2, (p3.y + p4.y) / 2 + 22);
+    // West (p4 to p1) - right aligned extending cleanly into open left margin
+    ctx.textAlign = 'right';
+    ctx.fillText(`পশ্চিম: ${valD} ft`, Math.min(p4.x, p1.x) - 8, (p4.y + p1.y) / 2);
 
     // Diagonal Label
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#b45309';
-    ctx.fillText(`কর্ণ: ${valDiag} ft`, (p1.x + p3.x) / 2 + 20, (p1.y + p3.y) / 2 - 10);
+    ctx.fillText(`কর্ণ: ${valDiag} ft`, (p1.x + p3.x) / 2 + 16, (p1.y + p3.y) / 2 - 10);
   }, [valA, valB, valC, valD, valDiag, result.isValid]);
 
   return (
@@ -136,12 +139,12 @@ export default function IrregularPlotCalculator() {
       <div className="p-6 sm:p-8 space-y-8">
         {/* Input Matrix */}
         <div>
-          <div className="flex items-center justify-between mb-4">
-            <label className="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
               <Ruler className="w-4 h-4 text-emerald-600" />
               ৪টি সীমানা ও কোনাকুনি কর্ণের মাপ লিখুন (ফুটে / Feet):
-            </label>
-            <span className="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full font-medium">
+            </h3>
+            <span className="text-xs text-slate-600 bg-slate-100 px-3 py-1 rounded-full font-medium">
               সব মাপ ফুটে (Feet) দিন
             </span>
           </div>
@@ -287,7 +290,7 @@ export default function IrregularPlotCalculator() {
               <div className="p-5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-800 flex items-start gap-3">
                 <AlertCircle className="w-6 h-6 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="font-bold text-base">পরিমাপ ত্রুটি!</h4>
+                  <h3 className="font-bold text-base">পরিমাপ ত্রুটি!</h3>
                   <p className="text-sm mt-1">{result.errorMessage}</p>
                   <p className="text-xs mt-2 text-rose-700">
                     পরামর্শ: কোনাকুনি কর্ণের মাপটি একটু বড় বা উভয় পাশের বাহুদ্বয়ের যোগফলের চেয়ে ছোট হতে হবে (ত্রিভুজ শর্ত)।
